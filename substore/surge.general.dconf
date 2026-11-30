@@ -198,7 +198,7 @@ gateway-restricted-to-lan = true
 // 此选项允许使用 HTTP API 来控制Surge。例如：key@0.0.0.0:6166
 // 可选，布尔值，默认值：false
 // 
-http-api = {{SURGE_HTTP_API_KEY}}@0.0.0.0:6150
+http-api = 94o6N3NGBtNEoCioTUbP@127.0.0.1:6150
 
 //
 // 使用 HTTPS 协议而非 HTTP 协议来使用 HTTP API。
