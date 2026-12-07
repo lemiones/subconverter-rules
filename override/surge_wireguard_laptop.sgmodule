@@ -1,0 +1,17 @@
+#!name=WireGuard Home
+#!desc=This is a Custom Module to connections home devices using WireGuard tunnel.
+#!arguments=end_point:67.67.230.175.10:65535,self_ip:10.255.200.3,private_key,public_key,preshared_key
+#!arguments-desc=Configure the hostname and whether MITM is enabled.
+
+[Proxy]
+🖥️ WG-LAPTOP = wireguard, section-name=wg-laptop
+
+[WireGuard wg-laptop]
+private-key = {{{private_key}}}
+self-ip = {{{self_ip}}}
+mtu = 1280
+peer = (endpoint = {{{end_point}}}, preshared-key={{{preshared_key}}}, public-key = {{{public_key}}}, allowed-ips = "10.255.200.0/24, 10.255.255.0/24", keepalive=25)
+
+[Rule]
+IP-CIDR,10.255.200.0/24,🖥️ WG-LAPTOP,no-resolve
+IP-CIDR,10.255.255.0/24,🖥️ WG-LAPTOP,no-resolve
