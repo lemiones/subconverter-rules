@@ -1,5 +1,5 @@
 #!name=WireGuard Home
-#!desc=This is a Custom Module to connections home devices using WireGuard tunnel.
+#!desc=This is a custom module for connecting home devices through a WireGuard tunnel.
 #!arguments=end_point:1.1.1.1:51820,self_ip:10.255.200.3,private_key,public_key,preshared_key
 #!arguments-desc=Configure the hostname and whether MITM is enabled.
 
