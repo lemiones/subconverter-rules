@@ -5,7 +5,7 @@
 #!arguments-desc=Configure the WireGuard tunnel endpoint, selfIp and keys parameters.
 
 ;[Proxy]
-;🖥️ [Wireguard] WG-LAPTOP = wireguard, section-name=wg-laptop
+;🌐 [Wireguard] WG-LAPTOP = wireguard, section-name=wg-laptop
 
 [WireGuard wg-laptop]
 private-key = {{{private_key}}}
@@ -14,5 +14,5 @@ mtu = 1280
 peer = (endpoint={{{end_point}}}, preshared-key={{{preshared_key}}}, public-key={{{public_key}}}, allowed-ips="{{{allowed_ips}}}", keepalive=25)
 
 [Rule]
-IP-CIDR,10.255.200.0/24,🖥️ [Wireguard] WG-LAPTOP,no-resolve
-IP-CIDR,10.255.255.0/24,🖥️ [Wireguard] WG-LAPTOP,no-resolve
+IP-CIDR,10.255.200.0/24,🌐 [Wireguard] WG-LAPTOP,no-resolve
+IP-CIDR,10.255.255.0/24,🌐 [Wireguard] WG-LAPTOP,no-resolve
