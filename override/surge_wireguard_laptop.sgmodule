@@ -11,7 +11,7 @@
 private-key = {{{private_key}}}
 self-ip = {{{self_ip}}}
 mtu = 1280
-peer = (endpoint={{{end_point}}}, preshared-key={{{preshared_key}}}, public-key={{{public_key}}}, allowed-ips={{{allowed_ips}}}, keepalive=25)
+peer = (endpoint={{{end_point}}}, preshared-key={{{preshared_key}}}, public-key={{{public_key}}}, allowed-ips="{{{allowed_ips}}}", keepalive=25)
 
 [Rule]
 IP-CIDR,10.255.200.0/24,🖥️ [Wireguard] WG-LAPTOP,no-resolve
