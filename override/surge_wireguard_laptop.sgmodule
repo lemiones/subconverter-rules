@@ -1,7 +1,7 @@
 #!name=WireGuard Home Tunnel
 #!category=WireGuard
 #!desc=This is a custom module for connecting home devices through a WireGuard tunnel.
-#!arguments=end_point:1.1.1.1:51820,self_ip:10.255.200.3,private_key,public_key,preshared_key
+#!arguments=end_point:1.1.1.1:51820,self_ip:10.255.200.3,allowed_ips:10.255.200.0/24,private_key,public_key,preshared_key
 #!arguments-desc=Configure the WireGuard tunnel endpoint, selfIp and keys parameters.
 
 ;[Proxy]
@@ -11,7 +11,7 @@
 private-key = {{{private_key}}}
 self-ip = {{{self_ip}}}
 mtu = 1280
-peer = (endpoint={{{end_point}}}, preshared-key={{{preshared_key}}}, public-key={{{public_key}}}, allowed-ips="10.255.200.0/24,10.255.255.0/24", keepalive=25)
+peer = (endpoint={{{end_point}}}, preshared-key={{{preshared_key}}}, public-key={{{public_key}}}, allowed-ips={{{allowed_ips}}}, keepalive=25)
 
 [Rule]
 IP-CIDR,10.255.200.0/24,🖥️ [Wireguard] WG-LAPTOP,no-resolve
