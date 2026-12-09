@@ -20,10 +20,8 @@
 <simple-hostname>
 # WeChat local callback endpoints (geosite PRIVATE has both names).
 localhost*.weixin.qq.com
-
-# --- Custom / device domains (adjust for your network) -----------------------
-*.deeponder.com
-*.id.ui.direct
+# QQ local callback endpoints (geosite PRIVATE has both names).
+localhost.*.qq.com
 
 # --- Game console NAT detection ---------------------------------------------
 *.srv.nintendo.net
@@ -79,6 +77,43 @@ ntp?.plala.or.jp
 ntp*.mfeed.ad.jp
 *time.qcomgeo2.com
 utcnist*.colorado.edu
+
+# --- Music/Video domains ----------------------------------------------------------
+music.163.com
+*.music.163.com
+musicapi.taihe.com
+music.taihe.com
+songsearch.kugou.com
+trackercdn.kugou.com
+*.kuwo.cn
+api-jooxtt.sanook.com
+api.joox.com
+joox.com
+y.qq.com
+*.y.qq.com
+*.music.tc.qq.com
+*.stream.qqmusic.qq.com
+aqqmusic.tc.qq.com
+*.xiami.com
+*.music.migu.cn
+music.migu.cn
+*.mcdn.bilivideo.cn
+
+# --- Custom / device domains (adjust for your network) -----------------------
+*.deeponder.com
+*.id.ui.direct
+*.blzstatic.cn
+cable.auth.com
+proxy.golang.org
+*.cmpassport.com
+id6.me
+open.e.189.cn
+mdn.open.wo.cn
+auth.wosms.cn
+*.jegotrip.com.cn
+*.icitymobile.mobi
+*.pingan.com.cn
+*.cmbchina.com
 
 # --- Active Directory domain controllers ------------------------------------
 PDC._msDCS.*.*
