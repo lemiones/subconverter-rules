@@ -457,14 +457,14 @@ include-device-communication = false #!IOS-ONLY
 // 端口可以省略，默认使用 6152 端口。允许设置多个以逗号分隔的监听器。
 // 如果 http-listen 和 socks5-listen 参数都未设置，则代理服务将关闭。
 //
-http-listen = 0.0.0.0 #!MACOS-ONLY
+http-listen = 127.0.0.1 #!MACOS-ONLY
 
 // 
 // SOCKS5 代理服务的监听参数。
 // 可选的监听器字符串，格式: address[:port], 例如：0.0.0.0:6153, 语法与http-listen相同，但不允许包含密码组件，因为 SOCKS5 服务不支持身份验证。
 // 端口可以省略，默认使用 6153 端口
 // 
-socks5-listen = 0.0.0.0 #!MACOS-ONLY
+socks5-listen = 127.0.0.1 #!MACOS-ONLY
 
 // 
 // 设置系统 socks 代理
