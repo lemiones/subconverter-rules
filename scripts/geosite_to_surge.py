@@ -353,8 +353,8 @@ def generate_module(
     verb = "Append" if mode == "append" else "Replace"
     description = (
         f"{verb} curated plus geosite-derived hostnames (LAN, NTP, STUN/TURN, "
-        "captive portal, game consoles) in always-real-ip. Generated file: "
-        "do not edit manually."
+        "captive portal, game consoles) in always-real-ip. Do not edit it "
+        "manually, edit the source files below and let the workflow regenerate it."
     )
     header = "\n".join(
         [
