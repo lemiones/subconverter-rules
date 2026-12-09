@@ -2,10 +2,11 @@ name: Update always-real-ip module
 
 on:
   schedule:
-    # 02:00 Asia/Shanghai (18:00 UTC). Loyalsoldier publishes its daily
-    # release around 22:00 UTC, so this run uses the most recent release
-    # available at that time.
-    - cron: "0 18 * * *"
+    # 02:17 Asia/Shanghai (18:17 UTC). Avoid minute 0: GitHub Actions is
+    # busiest at the start of each hour, which can delay or drop scheduled
+    # runs. Loyalsoldier publishes around 22:00 UTC, so this run uses the
+    # most recent release available at that time.
+    - cron: "17 18 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -84,7 +85,7 @@ jobs:
           python3 scripts/geosite_to_surge.py \
             --geosite "$RUNNER_TEMP/geosite.dat" \
             --source "${GEOSITE_REPO}@${GEOSITE_TAG}" \
-            --categories PRIVATE CATEGORY-NTP CATEGORY-STUN CONNECTIVITY-CHECK \
+            --categories PRIVATE CATEGORY-NTP CATEGORY-STUN CONNECTIVITY-CHECK CATEGORY-NUMBER-VERIFICATION-CN \
             --core data/always-real-ip.core.txt \
             --exclude data/always-real-ip.exclude.txt \
             --module modules/always-real-ip.sgmodule \

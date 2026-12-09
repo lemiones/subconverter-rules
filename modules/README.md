@@ -33,7 +33,7 @@ Install URL (jsDelivr):
 https://cdn.jsdelivr.net/gh/lemiones/subconverter-rules@main/modules/always-real-ip.sgmodule
 ```
 
-The workflow runs daily at 18:00 UTC (02:00 Asia/Shanghai) and can be
+The workflow runs daily at 18:17 UTC (02:17 Asia/Shanghai) and can be
 triggered manually from the Actions tab. Loyalsoldier publishes around
 22:00 UTC, so the run uses the most recent release available at that time.
 jsDelivr may serve a cached copy for several hours after a new commit;
