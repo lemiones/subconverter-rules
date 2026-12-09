@@ -48,3 +48,55 @@ https://raw.githubusercontent.com/lemiones/subconverter-rules/main/modules/alway
 (Enhanced Mode, iOS VPN mode, or gateway mode). The module appends to the
 profile's existing value; switch `--mode` to `override` in the workflow if
 you want the module to replace it instead.
+
+## wireguard-home-tunnel.sgmodule
+
+Display name in Surge: **WireGuard Home Tunnel**.
+
+Connects home devices through a WireGuard tunnel. The module defines the
+`[WireGuard wg-laptop]` policy section and adds one `IP-CIDR` rule that
+routes `route_ip_cidr` through the `🌐 [WireGuard] WG-LAPTOP` policy.
+
+The canonical file is `modules/wireguard-home-tunnel.sgmodule`; the old
+`surge_wireguard_laptop.sgmodule` path is deprecated.
+
+Requirements:
+
+- The main profile must already define the `🌐 [WireGuard] WG-LAPTOP`
+  WireGuard proxy. `substore/surge.template.conf` in this repository does.
+- A reachable WireGuard endpoint and matching keys.
+
+Arguments (configured in Surge's module settings):
+
+| Argument | Description | Example |
+|---|---|---|
+| `end_point` | Remote endpoint (`host:port`) | `vpn.example.com:51820` |
+| `self_ip` | Local tunnel IP | `10.255.200.3` |
+| `allowed_ips` | Peer allowed IPs, comma-separated | `10.255.200.0/24` |
+| `route_ip_cidr` | Destination CIDR routed into the tunnel | `10.255.200.0/24` |
+| `private_key` | WireGuard private key | — |
+| `public_key` | Peer public key | — |
+| `preshared_key` | Optional preshared key | — |
+
+Install URL (jsDelivr):
+
+```text
+https://cdn.jsdelivr.net/gh/lemiones/subconverter-rules@main/modules/wireguard-home-tunnel.sgmodule
+```
+
+Installation:
+
+1. In Surge, open Modules → Install New Module and paste the URL.
+2. Enable **WireGuard Home Tunnel**.
+3. Fill in the seven module arguments, including the private and public keys.
+4. Reload or apply the profile. The rule sends `route_ip_cidr` to
+   `🌐 [WireGuard] WG-LAPTOP` with `no-resolve`.
+
+Notes:
+
+- Surge stores argument values with the module instance; private and
+  preshared keys are not written into the `.sgmodule` file.
+- A module cannot define new proxies or policy groups. If your profile uses
+  a different policy name, edit the `[Rule]` line after installation.
+- Installed modules are checked for updates by the Surge app; updates are
+  applied from the module's source URL.
