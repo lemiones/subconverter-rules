@@ -13,7 +13,6 @@
 *.localdomain
 *.home.arpa
 *.internal
-localhost
 *.localhost
 # Surge special Host List token: all hostnames without a dot. This covers the
 # single-label hostname regex in geosite PRIVATE (for example "nas" or
