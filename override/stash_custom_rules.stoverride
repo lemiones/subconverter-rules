@@ -13,7 +13,7 @@ rule-providers:
   openclash-fake-filter:
     type: http
     behavior: domain
-    url: https://raw.githubusercontent.com/vernesong/OpenClash/refs/heads/master/luci-app-openclash/root/etc/openclash/custom/openclash_custom_fake_filter.list
+    url: https://cdn.jsdelivr.net/gh/vernesong/OpenClash@master/luci-app-openclash/root/etc/openclash/custom/openclash_custom_fake_filter.list
     path: ./rule_provider/openclash-fake-filter.list
     interval: 86400
     format: text
@@ -65,5 +65,7 @@ dns: #!replace
   fake-ip-filter:
     - 'geosite:private'
     - 'geosite:connectivity-check'
+    - 'geosite:category-ntp'
+    - 'geosite:category-stun'
     - 'rule-set:openclash-fake-filter'
     - 'rule-set:shellcrash-fake-filter'
