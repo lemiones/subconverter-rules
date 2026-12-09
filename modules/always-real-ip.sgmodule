@@ -1,5 +1,5 @@
 #!name=Always Real IP List
-#!desc=Append curated plus geosite-derived hostnames (LAN, NTP, STUN/TURN, captive portal, game consoles) in always-real-ip. Generated file: do not edit manually.
+#!desc=Append curated plus geosite-derived hostnames (LAN, NTP, STUN/TURN, captive portal, game consoles) in always-real-ip. Do not edit it manually, edit the source files below and let the workflow regenerate it.
 #!author=lemione
 #!homepage=https://github.com/lemiones/subconverter-rules
 #!category=DNS
