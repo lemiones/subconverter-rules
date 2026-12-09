@@ -4,9 +4,6 @@
 #!arguments=end_point:1.1.1.1:51820,self_ip:10.255.200.3,allowed_ips:10.255.200.0/24,route_ip_cidr:10.255.200.0/24,private_key,public_key,preshared_key
 #!arguments-desc=Configure the WireGuard tunnel endpoint, selfIp and keys parameters.
 
-[General]
-skip-proxy = %INSERT% -{{{route_ip_cidr}}}
-
 ;[Proxy]
 ;🌐 [WireGuard] WG-LAPTOP = wireguard, section-name=wg-laptop
 
