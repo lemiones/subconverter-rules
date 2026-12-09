@@ -1,0 +1,18 @@
+# Host patterns to remove from the generated list (case-insensitive).
+#
+# Surge-style * and ? wildcards are supported. Excluding a base domain also
+# removes its generated wildcard form. Do not prefix entries with '-': this
+# file is a removal list, and '-' is Surge's exclusion syntax.
+# Matching applies to both the curated core list and geosite entries.
+
+# CONNECTIVITY-CHECK contains www.gstatic.com, which is a general Google
+# static CDN host rather than a connectivity-check-only endpoint. Exempting
+# it from Fake-IP would weaken DOMAIN-based routing for ordinary Google
+# traffic, so it is excluded by default.
+www.gstatic.com
+
+# Tailscale MagicDNS names (*.ts.net) are resolved by Tailscale's own
+# resolver, not by public DNS. If you use Tailscale and its MagicDNS queries
+# reach Surge's VIF resolver, uncomment this line so they are not forwarded
+# to upstream DNS servers that cannot answer them.
+# ts.net

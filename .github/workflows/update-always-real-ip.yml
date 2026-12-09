@@ -1,0 +1,116 @@
+name: Update always-real-ip module
+
+on:
+  schedule:
+    # 02:00 Asia/Shanghai (18:00 UTC). Loyalsoldier publishes its daily
+    # release around 22:00 UTC, so this run uses the most recent release
+    # available at that time.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-always-real-ip.yml"
+      - "scripts/geosite_to_surge.py"
+      - "data/always-real-ip.core.txt"
+      - "data/always-real-ip.exclude.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: always-real-ip
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve and download geosite.dat
+        id: geosite
+        shell: bash
+        env:
+          GEOSITE_REPO: Loyalsoldier/v2ray-rules-dat
+        run: |
+          set -euo pipefail
+
+          TAG_URL=$(curl -fsSIL --retry 5 --retry-all-errors \
+            --connect-timeout 10 --max-time 60 \
+            -o /dev/null -w '%{url_effective}' \
+            "https://github.com/${GEOSITE_REPO}/releases/latest")
+          TAG=$(printf '%s\n' "$TAG_URL" | sed -n 's#.*/releases/tag/##p')
+          TAG=${TAG%/}
+          # Loyalsoldier uses YYYYMMDDHHMM tags. Validating the tag both keeps
+          # the download URL well-formed and prevents untrusted upstream text
+          # from reaching the shell or the generated module.
+          if [[ ! "$TAG" =~ ^[0-9]{12}$ ]]; then
+            echo "Unexpected release tag '$TAG' resolved from $TAG_URL" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Using ${GEOSITE_REPO} geosite release: $TAG"
+
+          BASE_URL="https://github.com/${GEOSITE_REPO}/releases/download/$TAG"
+          curl -fsSL --retry 5 --retry-all-errors \
+            --connect-timeout 10 --max-time 300 \
+            -o "$RUNNER_TEMP/geosite.dat" "$BASE_URL/geosite.dat"
+          curl -fsSL --retry 5 --retry-all-errors \
+            --connect-timeout 10 --max-time 60 \
+            -o "$RUNNER_TEMP/geosite.dat.sha256sum" "$BASE_URL/geosite.dat.sha256sum"
+
+          cd "$RUNNER_TEMP"
+          sha256sum -c geosite.dat.sha256sum
+
+      - name: Generate module
+        shell: bash
+        env:
+          GEOSITE_REPO: Loyalsoldier/v2ray-rules-dat
+          GEOSITE_TAG: ${{ steps.geosite.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          python3 scripts/geosite_to_surge.py \
+            --geosite "$RUNNER_TEMP/geosite.dat" \
+            --source "${GEOSITE_REPO}@${GEOSITE_TAG}" \
+            --categories PRIVATE CATEGORY-NTP CATEGORY-STUN CONNECTIVITY-CHECK \
+            --core data/always-real-ip.core.txt \
+            --exclude data/always-real-ip.exclude.txt \
+            --module modules/always-real-ip.sgmodule \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push if changed
+        shell: bash
+        env:
+          GEOSITE_TAG: ${{ steps.geosite.outputs.tag }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          git add modules/always-real-ip.sgmodule
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update always-real-ip module (geosite ${GEOSITE_TAG})"
+
+          # Rebase in case another commit landed while the module was built,
+          # then push explicitly to the default branch (works even if the
+          # initial checkout is detached).
+          git fetch origin "$DEFAULT_BRANCH"
+          git rebase "origin/$DEFAULT_BRANCH"
+          git push origin "HEAD:$DEFAULT_BRANCH"

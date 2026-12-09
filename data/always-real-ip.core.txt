@@ -1,0 +1,87 @@
+# Curated always-real-ip entries, merged before the geosite-derived list.
+#
+# One host pattern per line; commas are also accepted. Comments start with
+# # or //. Surge Host List wildcards * and ? are supported.
+#
+# Geosite categories PRIVATE, CATEGORY-NTP, CATEGORY-STUN and
+# CONNECTIVITY-CHECK cover most of these entries as well. Keeping the curated
+# list here means the module still works if a category disappears upstream.
+
+# --- LAN and local domains ---------------------------------------------------
+*.lan
+*.local
+*.localdomain
+*.home.arpa
+*.internal
+localhost
+*.localhost
+# Surge special Host List token: all hostnames without a dot. This covers the
+# single-label hostname regex in geosite PRIVATE (for example "nas" or
+# "router"), which cannot be expressed as a regular pattern.
+<simple-hostname>
+# WeChat local callback endpoints (geosite PRIVATE has both names).
+localhost*.weixin.qq.com
+
+# --- Custom / device domains (adjust for your network) -----------------------
+*.deeponder.com
+*.id.ui.direct
+
+# --- Game console NAT detection ---------------------------------------------
+*.srv.nintendo.net
+*.stun.playstation.net
+xbox.*.microsoft.com
+*.xboxlive.com
+*.logon.battle.net
+*.logon.battlenet.com.cn
+
+# --- STUN / TURN -------------------------------------------------------------
+stun.*
+turn.*
+stun?.l.google.com
+s?.taraba.net
+s?.voipstation.jp
+global.stun.twilio.com
+global.turn.twilio.com
+
+# --- Captive portal / connectivity checks ------------------------------------
+captive.apple.com
+msftconnecttest.com
+*.msftconnecttest.com
+msftncsi.com
+*.msftncsi.com
+detectportal.firefox.com
+network-test.debian.org
+connectivitycheck.gstatic.com
+connectivity-check.ubuntu.com
+connectivitycheck.platform.*
+conn?.oppomobile.com
+*ipv6check-*.steamserver.net
+www.qualcomm.*
+resolver1.opendns.com
+
+# --- NTP ---------------------------------------------------------------------
+pool.ntp.org
+*.pool.ntp.org
+time.*.com
+time?.*.com
+ntp.*.com
+ntp?.*.com
+time.*.gov
+time.*.edu.cn
+*.ntp.org.cn
+time-?-*.nist.gov
+ntp-*.nist.gov
+ntp?.ntp-servers.net
+ntp*.time.nl
+ntp*.ring.gr.jp
+ntp*.tohoku.ac.jp
+ntp-*.ocn.ad.jp
+ntp?.plala.or.jp
+ntp*.mfeed.ad.jp
+*time.qcomgeo2.com
+utcnist*.colorado.edu
+
+# --- Active Directory domain controllers ------------------------------------
+PDC._msDCS.*.*
+DC._msDCS.*.*
+GC._msDCS.*.*
