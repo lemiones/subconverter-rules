@@ -13,7 +13,7 @@ What it does:
   present in the profile are preserved.
 - Merges the curated list in `data/always-real-ip.core.txt` with these
   categories from [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat):
-  `PRIVATE`, `CATEGORY-NTP`, `CATEGORY-STUN`, `CONNECTIVITY-CHECK`.
+  `PRIVATE`, `CATEGORY-NTP`, `CATEGORY-STUN`, `CONNECTIVITY-CHECK`, `CATEGORY-NUMBER-VERIFICATION-CN`.
 - Drops entries listed in `data/always-real-ip.exclude.txt` (default:
   `www.gstatic.com`) and reverse-DNS zones that are irrelevant to A/AAAA
   lookups. The exclude list supports `*` and `?` wildcards.
