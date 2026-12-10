@@ -75,12 +75,19 @@ jobs:
           sha256sum -c geosite.dat.sha256sum
 
       - name: Generate module
+        id: generate
         shell: bash
         env:
           GEOSITE_REPO: Loyalsoldier/v2ray-rules-dat
           GEOSITE_TAG: ${{ steps.geosite.outputs.tag }}
         run: |
           set -euo pipefail
+
+          if [[ -f modules/always-real-ip.sgmodule ]]; then
+            BEFORE_MD5="$(sha256sum modules/always-real-ip.sgmodule | awk '{print $1}')"
+          else
+            BEFORE_MD5=""
+          fi
 
           python3 scripts/geosite_to_surge.py \
             --geosite "$RUNNER_TEMP/geosite.dat" \
@@ -91,7 +98,16 @@ jobs:
             --module modules/always-real-ip.sgmodule \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
+          AFTER_MD5="$(sha256sum modules/always-real-ip.sgmodule | awk '{print $1}')"
+          echo "Module SHA-256: ${BEFORE_MD5:-<missing>} -> ${AFTER_MD5}"
+          if [[ "$BEFORE_MD5" != "$AFTER_MD5" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit and push if changed
+        id: commit
         shell: bash
         env:
           GEOSITE_TAG: ${{ steps.geosite.outputs.tag }}
@@ -102,6 +118,7 @@ jobs:
           git add modules/always-real-ip.sgmodule
           if git diff --cached --quiet; then
             echo "No changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -115,3 +132,21 @@ jobs:
           git fetch origin "$DEFAULT_BRANCH"
           git rebase "origin/$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Purge jsDelivr cache
+        if: steps.generate.outputs.changed == 'true' && steps.commit.outputs.pushed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PURGE_URL="https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/modules/always-real-ip.sgmodule"
+          echo "Purging ${PURGE_URL}"
+          RESPONSE="$(curl -fsS --retry 3 --retry-all-errors \
+            --connect-timeout 10 --max-time 60 "$PURGE_URL")"
+          printf '%s\n' "$RESPONSE"
+
+          if ! printf '%s' "$RESPONSE" | grep -Eq '"status"[[:space:]]*:[[:space:]]*"finished"'; then
+            echo "jsDelivr purge did not report finished" >&2
+            exit 1
+          fi
