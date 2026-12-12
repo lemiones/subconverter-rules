@@ -4,7 +4,7 @@
 #!homepage=https://github.com/lemiones/subconverter-rules
 #!category=DNS
 
-# Source: Loyalsoldier/v2ray-rules-dat@202612102204
+# Source: Loyalsoldier/v2ray-rules-dat@202612112204
 # Categories: PRIVATE, CATEGORY-NTP, CATEGORY-STUN, CONNECTIVITY-CHECK, CATEGORY-NUMBER-VERIFICATION-CN
 # Regenerate with scripts/geosite_to_surge.py; edit the files in data/ instead.
 
