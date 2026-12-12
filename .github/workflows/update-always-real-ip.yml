@@ -2,11 +2,11 @@ name: Update always-real-ip module
 
 on:
   schedule:
-    # 02:30 Asia/Shanghai (18:30 UTC). Avoid minute 0: GitHub Actions is
+    # 00:10 Asia/Shanghai (14:10 UTC). Avoid minute 0: GitHub Actions is
     # busiest at the start of each hour, which can delay or drop scheduled
     # runs. Loyalsoldier publishes around 22:00 UTC, so this run uses the
     # most recent release available at that time.
-    - cron: "30 18 * * *"
+     - cron: '10 14 * * *'
   workflow_dispatch:
   push:
     branches: [main]
