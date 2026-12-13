@@ -5,13 +5,12 @@ log-level: info
 external-controller: 127.0.0.1:9090
 
 proxy-anchor:
-  provider: &proxy-anchor { type: http, interval: 7200, health-check: { enable: true, url: https://www.gstatic.com/generate_204, interval: 120, timeout: 5000, lazy: false } }
-  test: &test-type { type: url-test, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
-  smart: &smart-type { type: smart }
-  groups:
-    select: &select-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
-    openai: &openai-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇺🇲 美国节点, 🛜 家宽节点, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
-    direct: &direct-regions { type: select, proxies: [ DIRECT, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ] }
+  proxy-provider-anchor: &proxy-provider-anchor { type: http, interval: 7200, health-check: { enable: true, url: https://www.gstatic.com/generate_204, interval: 120, timeout: 5000, lazy: false } }
+  test-group: &test-group { type: url-test, url: https://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
+  smart-group: &smart-group { type: smart }
+  select-regions: &select-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
+  openai-regions: &openai-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇺🇲 美国节点, 🛜 家宽节点, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
+  direct-regions: &direct-regions { type: select, proxies: [ DIRECT, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ] }
 
 proxy-providers:
   sub-proxy-provider:
