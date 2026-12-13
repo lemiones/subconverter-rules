@@ -9,21 +9,18 @@ category: 'Custom DNS Rules'
 date: '2026-11-23 08:00:00'
 version: '0.1.1'
 
+rule-anchor:
+  text: &text { type: http, behavior: domain, format: text, interval: 86400 }
+
 rule-providers:
   openclash-fake-filter:
-    type: http
-    behavior: domain
+    <<: *text
     url: https://cdn.jsdelivr.net/gh/vernesong/OpenClash@master/luci-app-openclash/root/etc/openclash/custom/openclash_custom_fake_filter.list
     path: ./rule_provider/openclash-fake-filter.list
-    interval: 86400
-    format: text
   shellcrash-fake-filter:
-    type: http
-    behavior: domain
+    <<: *text
     url: https://cdn.jsdelivr.net/gh/juewuy/ShellCrash@dev/public/fake_ip_filter.list
     path: ./rule_provider/shellcrash-fake-filter.list
-    interval: 86400
-    format: text
 
 dns: #!replace
   # DOH 优先使用 http/3
