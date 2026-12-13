@@ -8,9 +8,9 @@ proxy-anchor:
   proxy-provider-anchor: &proxy-provider-anchor { type: http, interval: 7200, health-check: { enable: true, url: https://www.gstatic.com/generate_204, interval: 120, timeout: 5000, lazy: false } }
   test-group: &test-group { type: url-test, url: https://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
   smart-group: &smart-group { type: smart }
-  select-regions: &select-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
-  openai-regions: &openai-regions { type: select, proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇺🇲 美国节点, 🛜 家宽节点, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ] }
-  direct-regions: &direct-regions { type: select, proxies: [ DIRECT, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ] }
+  select-regions: &select-regions [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ]
+  openai-regions: &openai-regions [ ♻️ 自动选择, 🚀 手动切换, 🇺🇲 美国节点, 🛜 家宽节点, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ]
+  direct-regions: &direct-regions [ DIRECT, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ]
 
 proxy-providers:
   sub-proxy-provider:
@@ -29,28 +29,40 @@ proxy-groups:
     use:
       - sub-proxy-provider
   - name: 💬 OpenAI
-    <<: *openai-regions
+    type: select
+    proxies: *openai-regions
   - name: 🌀 GitHub
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: Ⓜ️ 微软服务
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 🍎 苹果服务
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: Ⓜ️ 国外网盘
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 📱 社交媒体
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 📹 娱乐频道
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 🎮 游戏平台
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 🌍 国外网站
-    <<: *select-regions
+    type: select
+    proxies: *select-regions
   - name: 🌏 国内网站
-    <<: *direct-regions
+    type: select
+    proxies: *direct-regions
   - name: 🎯 全球直连
-    <<: *direct-regions
+    type: select
+    proxies: *direct-regions
   - name: 🐟 漏网之鱼
+    type: select
     <<: *select-regions
   - name: 🇭🇰 香港节点
     type: smart
