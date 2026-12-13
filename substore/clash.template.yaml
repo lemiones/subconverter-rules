@@ -204,9 +204,6 @@ proxy-groups:
       )
   - name: ☀️ 南欧节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
