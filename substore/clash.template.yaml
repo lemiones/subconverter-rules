@@ -18,6 +18,12 @@ proxy-providers:
       timeout: 5000
       lazy: false
 
+proxy-anchor:
+  test: &test { type: url-test, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
+  smart: &smart { type: smart }
+  proxies: &proxies [ ♻️ 自动选择, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, 🚀 手动切换 ]
+  prosims: &prosims [ 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换 ]
+
 proxy-groups:
   - name: 🚀 手动切换
     type: select
@@ -26,395 +32,111 @@ proxy-groups:
   - name: ♻️ 自动选择
     type: smart
     policy-priority: '香港|HK|Hong Kong:0.8;台湾|Taiwan|台:0.8;新加坡|Singapore|狮城:0.8;美国|US|United States:0.8'
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
   - name: 🚀 节点选择
     type: select
     proxies:
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 💬 OpenAI
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
+      << *proxies
       - 🛜 家宽节点
-      - 🇺🇲 美国节点
-      - 🇸🇬 狮城节点
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
       - DIRECT
   - name: 🌀 GitHub
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 🍎 苹果服务
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: Ⓜ️ 国外网盘
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 📱 社交媒体
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 📹 娱乐频道
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 🎮 游戏平台
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 🌍 国外网站
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 🌏 国内网站
     type: select
     proxies:
       - DIRECT
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🚀 手动切换
+      << *prosims
   - name: 🎯 全球直连
     type: select
     proxies:
       - DIRECT
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🚀 手动切换
+      << *prosims
   - name: 🐟 漏网之鱼
     type: select
     proxies:
-      - 🚀 节点选择
-      - ♻️ 自动选择
-      - 🇭🇰 香港节点
-      - 🇨🇳 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇲 美国节点
-      - 🇨🇦 枫叶节点
-      - 🇲🇽 北美节点
-      - 🇬🇧 英国节点
-      - 🇦🇺 澳洲节点
-      - 🇷🇺 俄国节点
-      - 🇰🇿 中亚节点
-      - 🇦🇸 东盟节点
-      - 🇪🇺 西欧节点
-      - 🇺🇳 东欧节点
-      - ☀️ 南欧节点
-      - ❄️ 北欧节点
-      - 🇸🇦 中东节点
-      - 🇧🇷 南美节点
-      - 🌍 非洲节点
-      - 🚀 手动切换
+      << *proxies
       - DIRECT
   - name: 🇭🇰 香港节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(Hong Kong|港|香港|香江)'
   - name: 🇨🇳 台湾节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(Taiwan|台|台湾|新北|彰化)'
   - name: 🇯🇵 日本节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(\bJPN\b|Japan|日本|川日|东京|大阪|泉日|埼玉|沪日|深日)'
   - name: 🇰🇷 韩国节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(\bKOR\b|Korea|韩国|首尔|韩|韓)'
   - name: 🇸🇬 狮城节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(Singapore|新加坡|狮城)'
   - name: 🇺🇲 美国节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: '(?i)(\bUS\b|\bUSA\b|United States|美|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|旧金山)'
   - name: 🇨🇦 枫叶节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: '(?i)(Canada|加拿大|蒙特利尔|温哥华|楓葉|枫叶)'
   - name: 🇲🇽 北美节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -432,33 +154,21 @@ proxy-groups:
       )
   - name: 🇬🇧 英国节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: '(?i)(\bIE\b|England|UnitedKingdom|英|英国|伦敦|爱尔兰|都柏林)'
   - name: 🇦🇺 澳洲节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: '(?i)(Australia|澳洲|澳大利亚|悉尼|墨尔本)'
   - name: 🇷🇺 俄国节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: '(?i)(Russia|俄罗斯|莫斯科|西伯利亚)'
   - name: 🇰🇿 中亚节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: >-
@@ -471,9 +181,6 @@ proxy-groups:
       )
   - name: 🇦🇸 东盟节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: >-
@@ -500,9 +207,6 @@ proxy-groups:
   #  filter: '(?i)(Germany|France|Italy|Spain|Portugal|Austria|Switzerland|Netherlands|Belgium|Poland|Turkey|Sweden|Greece|Serbia|Bulgaria|Lithuania|Latvia|Ukraine|Iceland|Norway|Denmark|Bosnia|Moldova|Czech|Romania|Hungary|Finland|Estonia|德国|法国|意大利|西班牙|葡萄牙|奥地利|荷兰|比利时|瑞士|波兰|土耳其|瑞典|希腊|塞尔维亚|保加利亚|立陶宛|拉脱维亚|乌克兰|冰岛|挪威|丹麦|芬兰|爱沙尼亚|波黑|摩尔多瓦|捷克|罗马尼亚|匈牙利|柏林|法兰克福|巴黎|马赛|米兰|马德里|里斯本|维也纳|阿姆斯特丹|布鲁塞尔|苏黎世|卢布|伊斯坦布尔|斯德哥尔摩|雅典|贝尔格莱德|基辅|哈尔科夫|维尔纽斯|雷克雅未克|奥斯陆|哥本哈根|赫尔辛基|塔林|基希讷乌|布拉格|布加勒斯特|布达佩斯)'
   - name: 🇪🇺 西欧节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -518,9 +222,6 @@ proxy-groups:
       )
   - name: 🇺🇳 东欧节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -555,9 +256,6 @@ proxy-groups:
       )
   - name: ❄️ 北欧节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -570,9 +268,6 @@ proxy-groups:
       )
   - name: 🇸🇦 中东节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -588,9 +283,6 @@ proxy-groups:
       )
   - name:  🇧🇷 南美节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -606,9 +298,6 @@ proxy-groups:
       )
   - name: 🌍 非洲节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 150
     use:
       - sub-proxy-provider
     filter: >-
@@ -625,9 +314,6 @@ proxy-groups:
       )
   - name: 🛜 家宽节点
     type: smart
-    # url: http://www.gstatic.com/generate_204
-    # interval: 300
-    # tolerance: 50
     use:
       - sub-proxy-provider
     filter: '(?i)(家宽|宽带|动态家宽)'
@@ -655,144 +341,88 @@ rules:
   - GEOIP,CN,🎯 全球直连
   - MATCH,🐟 漏网之鱼
 
+rule-anchor:
+  yaml: &yaml { type: http, behavior: classical, format: yaml, interval: 86400 }
+  mrs: &mrs { type: http, behavior: domain, format: mrs, interval: 86400 }
+
 rule-providers:
   direct-domain-ip:
-    type: http
-    behavior: classical
-    format: yaml
+    <<: *yaml
     url: https://raw.githubusercontent.com/lemiones/subconverter-rules/refs/heads/main/ruleset/DirectDomainIp.yaml
     path: ./rule_provider/direct-domain-ip.yaml
-    interval: 86400
   download-process:
-    type: http 
-    behavior: classical
-    format: yaml
+    <<: *yaml
     url: https://raw.githubusercontent.com/lemiones/subconverter-rules/refs/heads/main/ruleset/DownloadProcess.yaml
     path: ./rule_provider/download-process.yaml
-    interval: 86400
   geosite-category-ai-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-ai-!cn.mrs 
     path: ./rule_provider/geosite-category-ai-!cn.mrs
-    interval: 86400
   geosite-github:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/github.mrs 
     path: ./rule_provider/geosite-github.mrs
-    interval: 86400
   geosite-microsoft-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/microsoft@!cn.mrs 
     path: ./rule_provider/geosite-microsoft-!cn.mrs
-    interval: 86400
   geosite-apple-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/apple@!cn.mrs 
     path: ./rule_provider/geosite-apple-!cn.mrs
-    interval: 86400
   geosite-category-netdisk-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-netdisk-!cn.mrs 
     path: ./rule_provider/geosite-category-netdisk-!cn.mrs
-    interval: 86400
   geosite-category-communication:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-communication.mrs
     path: ./rule_provider/geosite-category-communication.mrs
-    interval: 86400
   geosite-category-social-media-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-social-media-!cn.mrs
     path: ./rule_provider/geosite-category-social-media-!cn.mrs
-    interval: 86400
   geosite-category-games-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-games-!cn.mrs
     path: ./rule_provider/geosite-category-games-!cn.mrs
-    interval: 86400
   geosite-category-entertainment-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-entertainment@!cn.mrs
     path: ./rule_provider/geosite-category-entertainment-!cn.mrs
-    interval: 86400
   geosite-category-bank-cn:
-    type: http
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-bank-cn.mrs
     path: ./rule_provider/geosite-category-bank-cn.mrs
-    interval: 86400
   geosite-category-media-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-media-cn.mrs
     path: ./rule_provider/geosite-category-media-cn.mrs
-    interval: 86400
   geosite-geolocation-!cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/geolocation-!cn.mrs
     path: ./rule_provider/geosite-geolocation-!cn.mrs
-    interval: 86400
   geosite-private:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/private.mrs
     path: ./rule_provider/geosite-private.mrs
-    interval: 86400
   geosite-apple-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/apple@cn.mrs
     path: ./rule_provider/geosite-apple-cn.mrs
-    interval: 86400
   geosite-steam-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/steam@cn.mrs
     path: ./rule_provider/geosite-steam-cn.mrs
-    interval: 86400
   geosite-google-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/google@cn.mrs
     path: ./rule_provider/geosite-google-cn.mrs
-    interval: 86400
   geosite-geolocation-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/geolocation-cn.mrs
     path: ./rule_provider/geosite-geolocation-cn.mrs
-    interval: 86400
   geosite-cn:
-    type: http 
-    behavior: domain
-    format: mrs
+    <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/cn.mrs
     path: ./rule_provider/geosite-cn.mrs
-    interval: 86400
