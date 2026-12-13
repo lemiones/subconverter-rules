@@ -51,10 +51,35 @@ proxy-groups:
     proxies: *select-regions
   - name: 🎮 游戏平台
     type: select
-    proxies: *select-regions
+    # proxies: *select-regions
+    proxies: [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ]
   - name: 🌍 国外网站
     type: select
-    proxies: *select-regions
+    # proxies: *select-regions
+    proxies:
+      - ♻️ 自动选择
+      - 🚀 手动切换
+      - 🇭🇰 香港节点
+      - 🇨🇳 台湾节点
+      - 🇸🇬 狮城节点
+      - 🇯🇵 日本节点
+      - 🇰🇷 韩国节点
+      - 🇺🇲 美国节点
+      - 🇨🇦 枫叶节点
+      - 🇲🇽 北美节点
+      - 🇬🇧 英国节点
+      - 🇦🇺 澳洲节点
+      - 🇷🇺 俄国节点
+      - 🇰🇿 中亚节点
+      - 🇦🇸 东盟节点
+      - 🇪🇺 西欧节点
+      - 🇺🇳 东欧节点
+      - ☀️ 南欧节点
+      - ❄️ 北欧节点
+      - 🇸🇦 中东节点
+      - 🇧🇷 南美节点
+      - 🌍 非洲节点
+      - DIRECT
   - name: 🌏 国内网站
     type: select
     proxies: *direct-regions
