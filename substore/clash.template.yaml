@@ -119,13 +119,13 @@ proxy-groups:
   - name: 🌏 国内网站
     type: select
     proxies:
-      - DIRECT
       << *prosims
+      - DIRECT
   - name: 🎯 全球直连
     type: select
     proxies:
-      - DIRECT
       << *prosims
+      - DIRECT
   - name: 🐟 漏网之鱼
     type: select
     proxies:
