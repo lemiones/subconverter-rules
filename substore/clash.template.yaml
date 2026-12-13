@@ -63,7 +63,7 @@ proxy-groups:
     proxies: *direct-regions
   - name: 🐟 漏网之鱼
     type: select
-    <<: *select-regions
+    proxies: *select-regions
   - name: 🇭🇰 香港节点
     type: smart
     use:
