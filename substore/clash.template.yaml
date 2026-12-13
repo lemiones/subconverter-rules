@@ -21,12 +21,43 @@ proxy-providers:
 proxy-anchor:
   test: &test { type: url-test, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
   smart: &smart { type: smart }
-  proxies-all: &proxies-all [ 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点 ]
-  proxies-sub: &proxies-sub [ 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ]
-  proxies-ato: &proxies-ato [ ♻️ 自动选择,🚀 手动切换 ]
-  proxies-sel: &proxies-sel [ 🚀 节点选择 ]
-  proxies-res: &proxies-res [ 🛜 家宽节点 ]
-  proxies-dir: &proxies-dir [ DIRECT ]
+  proxies-all: &proxies-all 
+    - 🇭🇰 香港节点 
+    - 🇨🇳 台湾节点 
+    - 🇸🇬 狮城节点
+    - 🇯🇵 日本节点
+    - 🇰🇷 韩国节点
+    - 🇺🇲 美国节点
+    - 🇨🇦 枫叶节点
+    - 🇲🇽 北美节点
+    - 🇬🇧 英国节点
+    - 🇦🇺 澳洲节点
+    - 🇷🇺 俄国节点
+    - 🇰🇿 中亚节点
+    - 🇦🇸 东盟节点
+    - 🇪🇺 西欧节点
+    - 🇺🇳 东欧节点
+    - ☀️ 南欧节点
+    - ❄️ 北欧节点
+    - 🇸🇦 中东节点
+    - 🇧🇷 南美节点
+    - 🌍 非洲节点
+  proxies-sub: &proxies-sub 
+    - 🇭🇰 香港节点
+    - 🇨🇳 台湾节点
+    - 🇸🇬 狮城节点
+    - 🇯🇵 日本节点
+    - 🇰🇷 韩国节点
+    - 🇺🇲 美国节点
+  proxies-ato: &proxies-ato
+    - ♻️ 自动选择
+    - 🚀 手动切换
+  proxies-sel: &proxies-sel 
+    - 🚀 节点选择
+  proxies-res: &proxies-res 
+    - 🛜 家宽节点
+  proxies-dir: &proxies-dir 
+    - DIRECT
 
 proxy-groups:
   - name: 🚀 手动切换
@@ -40,43 +71,93 @@ proxy-groups:
       - sub-proxy-provider
   - name: 🚀 节点选择
     type: select
-    proxies: [ <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies: 
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 💬 OpenAI
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-res, <<: *proxies-all, <<: *proxies-dir ]
+    proxies: 
+      <<: *proxies-sel
+      <<: *proxies-at
+      <<: *proxies-res
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🌀 GitHub
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: Ⓜ️ 微软服务
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🍎 苹果服务
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: Ⓜ️ 国外网盘
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 📱 社交媒体
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 📹 娱乐频道
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🎮 游戏平台
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🌍 国外网站
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies:
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🌏 国内网站
     type: select
-    proxies: [ <<: *proxies-dir, <<: *proxies-sub, <<: *proxies-ato ]
+    proxies: 
+      <<: *proxies-dir
+      <<: *proxies-sub
+      <<: *proxies-ato
   - name: 🎯 全球直连
     type: select
-    proxies: [ <<: *proxies-dir, <<: *proxies-sub, <<: *proxies-ato ]
+    proxies: 
+      <<: *proxies-dir
+      <<: *proxies-sub
+      <<: *proxies-ato
   - name: 🐟 漏网之鱼
     type: select
-    proxies: [ <<: *proxies-sel, <<: *proxies-ato, <<: *proxies-all, <<: *proxies-dir ]
+    proxies: 
+      <<: *proxies-sel
+      <<: *proxies-ato
+      <<: *proxies-all
+      <<: *proxies-dir
   - name: 🇭🇰 香港节点
     type: smart
     use:
