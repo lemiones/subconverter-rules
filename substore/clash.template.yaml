@@ -310,7 +310,7 @@ proxy-groups:
       )
   - name: 家宽节点
     type: smart
-    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/Area.png
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Area.png
     use:
       - sub-proxy-provider
     filter: '(?i)(家宽|宽带|动态家宽)'
