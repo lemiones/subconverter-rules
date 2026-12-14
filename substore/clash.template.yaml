@@ -8,9 +8,9 @@ proxy-anchor:
   provider-anchor: &provider-anchor { type: http, interval: 7200, health-check: { enable: true, url: https://www.gstatic.com/generate_204, interval: 120, timeout: 5000, lazy: false } }
   test-group: &test-group { type: url-test, url: https://www.gstatic.com/generate_204, interval: 300, tolerance: 50 }
   smart-group: &smart-group { type: smart }
-  select-regions: &select-regions [ ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ]
-  openai-regions: &openai-regions [ ♻️ 自动选择, 🚀 手动切换, 🇺🇲 美国节点, 🛜 家宽节点, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇨🇦 枫叶节点, 🇲🇽 北美节点, 🇬🇧 英国节点, 🇦🇺 澳洲节点, 🇷🇺 俄国节点, 🇰🇿 中亚节点, 🇦🇸 东盟节点, 🇪🇺 西欧节点, 🇺🇳 东欧节点, ☀️ 南欧节点, ❄️ 北欧节点, 🇸🇦 中东节点, 🇧🇷 南美节点, 🌍 非洲节点, DIRECT ]
-  direct-regions: &direct-regions [ DIRECT, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇺🇲 美国节点 ]
+  select-regions: &select-regions [ 自动选择, 手动切换, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 枫叶节点, 北美节点, 英国节点, 澳洲节点, 俄国节点, 中亚节点, 东盟节点, 西欧节点, 东欧节点, 南欧节点, 北欧节点, 中东节点, 南美节点, 非洲节点, DIRECT ]
+  openai-regions: &openai-regions [ 自动选择, 手动切换, 美国节点, 家宽节点, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点,枫叶节点, 北美节点, 英国节点, 澳洲节点, 俄国节点, 中亚节点, 东盟节点, 西欧节点, 东欧节点, 南欧节点, 北欧节点, 中东节点, 南美节点, 非洲节点, DIRECT ]
+  direct-regions: &direct-regions [ DIRECT, 自动选择, 手动切换, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点 ]
 
 proxy-providers:
   sub-proxy-provider:
@@ -19,88 +19,110 @@ proxy-providers:
     path: ./proxy_provider/sub-proxy-provider.yaml
 
 proxy-groups:
-  - name: 🚀 手动切换
+  - name: 手动切换
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse_1.png
     use:
       - sub-proxy-provider
-  - name: ♻️ 自动选择
+  - name: 自动选择
     type: smart
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
     policy-priority: '香港|HK|Hong Kong:0.8;台湾|Taiwan|台:0.8;新加坡|Singapore|狮城:0.8;美国|US|United States:0.8'
     use:
       - sub-proxy-provider
-  - name: 💬 OpenAI
+  - name: OpenAI
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
     proxies: *openai-regions
-  - name: 🌀 GitHub
+  - name: GitHub
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
     proxies: *select-regions
-  - name: Ⓜ️ 微软服务
+  - name: 微软服务
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
     proxies: *select-regions
-  - name: 🍎 苹果服务
+  - name: 苹果服务
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
     proxies: *select-regions
-  - name: Ⓜ️ 国外网盘
+  - name: 国外网盘
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Drive.png
     proxies: *select-regions
-  - name: 📱 社交媒体
+  - name: 社交媒体
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
     proxies: *select-regions
-  - name: 📹 娱乐频道
+  - name: 娱乐频道
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     proxies: *select-regions
-  - name: 🎮 游戏平台
+  - name: 游戏平台
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
     proxies: *select-regions
-  - name: 🌍 国外网站
+  - name: 国外网站
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
     proxies: *select-regions
-  - name: 🌏 国内网站
+  - name: 国内网站
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/CN.png
     proxies: *direct-regions
-  - name: 🎯 全球直连
+  - name: 全球直连
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
     proxies: *direct-regions
-  - name: 🐟 漏网之鱼
+  - name: 漏网之鱼
     type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
     proxies: *select-regions
-  - name: 🇭🇰 香港节点
+  - name: 香港节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/hong-kong.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Hong Kong|港|香港|香江)'
-  - name: 🇨🇳 台湾节点
+  - name: 台湾节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/china.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Taiwan|台|台湾|新北|彰化)'
-  - name: 🇯🇵 日本节点
+  - name: 日本节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/japan.png
     use:
       - sub-proxy-provider
     filter: '(?i)(\bJPN\b|Japan|日本|川日|东京|大阪|泉日|埼玉|沪日|深日)'
-  - name: 🇰🇷 韩国节点
+  - name: 韩国节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/south-korea.png
     use:
       - sub-proxy-provider
     filter: '(?i)(\bKOR\b|Korea|韩国|首尔|韩|韓)'
-  - name: 🇸🇬 狮城节点
+  - name: 狮城节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/singapore.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Singapore|新加坡|狮城)'
-  - name: 🇺🇲 美国节点
+  - name: 美国节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/united-states.png
     use:
       - sub-proxy-provider
     filter: '(?i)(\bUS\b|\bUSA\b|United States|美|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|旧金山)'
-  - name: 🇨🇦 枫叶节点
+  - name:枫叶节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/canada.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Canada|加拿大|蒙特利尔|温哥华|楓葉|枫叶)'
-  - name: 🇲🇽 北美节点
+  - name: 北美节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/mexico.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -116,23 +138,27 @@ proxy-groups:
       \bGRL\b|Greenland|Greenlandic|Kalaallit Nunaat|Nuuk|格陵兰|努克|
       \bBMU\b|Bermuda|Bermudian|Hamilton|百慕大|哈密尔顿
       )
-  - name: 🇬🇧 英国节点
+  - name: 英国节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/united-kingdom.png
     use:
       - sub-proxy-provider
     filter: '(?i)(\bIE\b|England|UnitedKingdom|英|英国|伦敦|爱尔兰|都柏林)'
-  - name: 🇦🇺 澳洲节点
+  - name: 澳洲节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/australia.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Australia|澳洲|澳大利亚|悉尼|墨尔本)'
-  - name: 🇷🇺 俄国节点
+  - name: 俄国节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/russia.png
     use:
       - sub-proxy-provider
     filter: '(?i)(Russia|俄罗斯|莫斯科|西伯利亚)'
-  - name: 🇰🇿 中亚节点
+  - name: 中亚节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/kazakhstan.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -143,8 +169,9 @@ proxy-groups:
       \bTJK\b|Tajikistan|Tajik|Dushanbe|塔吉克斯坦|杜尚别|
       \bTKM\b|Turkmenistan|Turkmen|Ashgabat|土库曼斯坦|阿什哈巴德
       )
-  - name: 🇦🇸 东盟节点
+  - name: 东盟节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/asean-union.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -161,16 +188,18 @@ proxy-groups:
       \bBGD\b|Bangladesh|Bangladeshi|Dhaka|Chittagong|孟加拉国|达卡|吉大港|
       \bMDV\b|Maldives|Maldivian|Male|Malé|马尔代夫|马累
       )
-  #- name: 🇪🇺 欧洲节点
+  #- name: 欧洲节点
   #  type: url-test
+  #  icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/european-union.png
   #  url: http://www.gstatic.com/generate_204
   #  interval: 300
   #  tolerance: 150
   #  use:
   #    - sub-proxy-provider
   #  filter: '(?i)(Germany|France|Italy|Spain|Portugal|Austria|Switzerland|Netherlands|Belgium|Poland|Turkey|Sweden|Greece|Serbia|Bulgaria|Lithuania|Latvia|Ukraine|Iceland|Norway|Denmark|Bosnia|Moldova|Czech|Romania|Hungary|Finland|Estonia|德国|法国|意大利|西班牙|葡萄牙|奥地利|荷兰|比利时|瑞士|波兰|土耳其|瑞典|希腊|塞尔维亚|保加利亚|立陶宛|拉脱维亚|乌克兰|冰岛|挪威|丹麦|芬兰|爱沙尼亚|波黑|摩尔多瓦|捷克|罗马尼亚|匈牙利|柏林|法兰克福|巴黎|马赛|米兰|马德里|里斯本|维也纳|阿姆斯特丹|布鲁塞尔|苏黎世|卢布|伊斯坦布尔|斯德哥尔摩|雅典|贝尔格莱德|基辅|哈尔科夫|维尔纽斯|雷克雅未克|奥斯陆|哥本哈根|赫尔辛基|塔林|基希讷乌|布拉格|布加勒斯特|布达佩斯)'
-  - name: 🇪🇺 西欧节点
+  - name: 西欧节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/european-union.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -184,8 +213,9 @@ proxy-groups:
       \bLUX\b|Luxembourg|Luxembourgish|Luxembourg City|卢森堡|卢森堡市|
       \bIRL\b|Ireland|Irish|Dublin|Cork|Galway|爱尔兰|都柏林|科克|戈尔韦
       )
-  - name: 🇺🇳 东欧节点
+  - name: 东欧节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/north-macedonia.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -202,8 +232,9 @@ proxy-groups:
       \bUKR\b|Ukraine|Ukrainian|Kyiv|Kiev|Kharkiv|Odesa|Odessa|乌克兰|基辅|哈尔科夫|敖德萨|
       \bMDA\b|Moldova|Moldovan|Chisinau|Chișinău|摩尔多瓦|基希讷乌
       )
-  - name: ☀️ 南欧节点
+  - name: 南欧节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/san-marino.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -215,8 +246,9 @@ proxy-groups:
       \bMLT\b|Malta|Maltese|Valletta|马耳他|瓦莱塔|
       \bCYP\b|Cyprus|Cypriot|Nicosia|Limassol|Larnaca|塞浦路斯|尼科西亚|利马索尔|拉纳卡
       )
-  - name: ❄️ 北欧节点
+  - name: 北欧节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/iceland.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -227,8 +259,9 @@ proxy-groups:
       \bFIN\b|Finland|Finnish|Helsinki|Espoo|Tampere|芬兰|赫尔辛基|埃斯波|坦佩雷|
       \bISL\b|Iceland|Icelandic|Reykjavik|Akureyri|冰岛|雷克雅未克|阿克雷里
       )
-  - name: 🇸🇦 中东节点
+  - name: 中东节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/arab-league.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -242,8 +275,9 @@ proxy-groups:
       \bOMN\b|Oman|Omani|Muscat|Salalah|阿曼|马斯喀特|塞拉莱|
       \bBHR\b|Bahrain|Bahraini|Manama|巴林|麦纳麦
       )
-  - name:  🇧🇷 南美节点
+  - name:  南美节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/south-american-union.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -257,8 +291,9 @@ proxy-groups:
       Peru|Peruvian|Lima|秘鲁|利马|
       Bolivia|Bolivian|Sucre|La Paz|Santa Cruz|Santa Cruz de la Sierra|玻利维亚|苏克雷|拉巴斯|圣克鲁斯
       )
-  - name: 🌍 非洲节点
+  - name: 非洲节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/african-union.png
     use:
       - sub-proxy-provider
     filter: >-
@@ -273,34 +308,36 @@ proxy-groups:
       \bETH\b|Ethiopia|Ethiopian|Addis Ababa|埃塞俄比亚|亚的斯亚贝巴|
       \bDZA\b|Algeria|Algerian|Algiers|Oran|阿尔及利亚|阿尔及尔|奥兰
       )
-  - name: 🛜 家宽节点
+  - name: 家宽节点
     type: smart
+    icon: https://cdn.jsdelivr.net/npm/@tabler/flags-png/dist/shiny/64/Area.png
     use:
       - sub-proxy-provider
     filter: '(?i)(家宽|宽带|动态家宽)'
+
 rules:
-  - RULE-SET,direct-domain-ip,🎯 全球直连,no-resolve
-  - RULE-SET,download-process,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-category-ai-!cn,💬 OpenAI,no-resolve
-  - RULE-SET,geosite-github,🌀 GitHub,no-resolve
-  - RULE-SET,geosite-microsoft-!cn,Ⓜ️ 微软服务,no-resolve
-  - RULE-SET,geosite-apple-!cn,🍎 苹果服务,no-resolve
-  - RULE-SET,geosite-category-netdisk-!cn,Ⓜ️ 国外网盘,no-resolve
-  - RULE-SET,geosite-category-communication,📱 社交媒体,no-resolve
-  - RULE-SET,geosite-category-social-media-!cn,📱 社交媒体,no-resolve
-  - RULE-SET,geosite-category-games-!cn,🎮 游戏平台,no-resolve
-  - RULE-SET,geosite-category-entertainment-!cn,📹 娱乐频道,no-resolve
-  - RULE-SET,geosite-category-bank-cn,🌏 国内网站,no-resolve
-  - RULE-SET,geosite-category-media-cn,🌏 国内网站,no-resolve
-  - RULE-SET,geosite-geolocation-!cn,🌍 国外网站,no-resolve
-  - RULE-SET,geosite-private,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-apple-cn,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-steam-cn,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-google-cn,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-geolocation-cn,🎯 全球直连,no-resolve
-  - RULE-SET,geosite-cn,🎯 全球直连,no-resolve
-  - GEOIP,CN,🎯 全球直连,no-resolve
-  - MATCH,🐟 漏网之鱼
+  - RULE-SET,direct-domain-ip,全球直连,no-resolve
+  - RULE-SET,download-process,全球直连,no-resolve
+  - RULE-SET,geosite-category-ai-!cn,OpenAI,no-resolve
+  - RULE-SET,geosite-github,GitHub,no-resolve
+  - RULE-SET,geosite-microsoft-!cn,微软服务,no-resolve
+  - RULE-SET,geosite-apple-!cn,苹果服务,no-resolve
+  - RULE-SET,geosite-category-netdisk-!cn,国外网盘,no-resolve
+  - RULE-SET,geosite-category-communication,社交媒体,no-resolve
+  - RULE-SET,geosite-category-social-media-!cn,社交媒体,no-resolve
+  - RULE-SET,geosite-category-games-!cn,游戏平台,no-resolve
+  - RULE-SET,geosite-category-entertainment-!cn,娱乐频道,no-resolve
+  - RULE-SET,geosite-category-bank-cn,国内网站,no-resolve
+  - RULE-SET,geosite-category-media-cn,国内网站,no-resolve
+  - RULE-SET,geosite-geolocation-!cn,国外网站,no-resolve
+  - RULE-SET,geosite-private,全球直连,no-resolve
+  - RULE-SET,geosite-apple-cn,全球直连,no-resolve
+  - RULE-SET,geosite-steam-cn,全球直连,no-resolve
+  - RULE-SET,geosite-google-cn,全球直连,no-resolve
+  - RULE-SET,geosite-geolocation-cn,全球直连,no-resolve
+  - RULE-SET,geosite-cn,全球直连,no-resolve
+  - GEOIP,CN,全球直连,no-resolve
+  - MATCH,漏网之鱼
 
 rule-anchor:
   yaml: &yaml { type: http, behavior: classical, format: yaml, interval: 86400 }
