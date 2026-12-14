@@ -46,6 +46,10 @@ proxy-groups:
     type: select
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
     proxies: *select-regions
+  - name: 谷歌服务
+    type: select
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
+    proxies: *select-regions
   - name: 国外网盘
     type: select
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Drive.png
@@ -318,10 +322,13 @@ proxy-groups:
 rules:
   - RULE-SET,direct-domain-ip,全球直连,no-resolve
   - RULE-SET,download-process,全球直连,no-resolve
+  - RULE-SET,geosite-private,全球直连,no-resolve
+  - RULE-SET,geosite-apple-cn,全球直连,no-resolve
   - RULE-SET,geosite-category-ai-!cn,OpenAI,no-resolve
   - RULE-SET,geosite-github,GitHub,no-resolve
   - RULE-SET,geosite-microsoft-!cn,微软服务,no-resolve
   - RULE-SET,geosite-apple-!cn,苹果服务,no-resolve
+  - RULE-SET,geosite-google-!cn,谷歌服务,no-resolve
   - RULE-SET,geosite-category-netdisk-!cn,国外网盘,no-resolve
   - RULE-SET,geosite-category-communication,社交媒体,no-resolve
   - RULE-SET,geosite-category-social-media-!cn,社交媒体,no-resolve
@@ -330,8 +337,6 @@ rules:
   - RULE-SET,geosite-category-bank-cn,国内网站,no-resolve
   - RULE-SET,geosite-category-media-cn,国内网站,no-resolve
   - RULE-SET,geosite-geolocation-!cn,国外网站,no-resolve
-  - RULE-SET,geosite-private,全球直连,no-resolve
-  - RULE-SET,geosite-apple-cn,全球直连,no-resolve
   - RULE-SET,geosite-steam-cn,全球直连,no-resolve
   - RULE-SET,geosite-google-cn,全球直连,no-resolve
   - RULE-SET,geosite-geolocation-cn,全球直连,no-resolve
@@ -368,6 +373,10 @@ rule-providers:
     <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/apple@!cn.mrs 
     path: ./rule_provider/geosite-apple-!cn.mrs
+  geosite-google-!cn:
+    <<: *mrs
+    url: https://direct.sleepstars.de/mihomo/geosite/google@!cn.mrs 
+    path: ./rule_provider/geosite-google-!cn.mrs
   geosite-category-netdisk-!cn:
     <<: *mrs
     url: https://direct.sleepstars.de/mihomo/geosite/category-netdisk-!cn.mrs 
