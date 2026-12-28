@@ -1,4 +1,4 @@
-#!name=WireGuard Home Tunnel
+#!name=WireGuard Tunnel
 #!category=WireGuard
 #!desc=This is a custom module for connecting home devices through a WireGuard tunnel.
 #!arguments=end_point:1.1.1.1:51820,self_ip:10.255.200.3,allowed_ips:10.255.200.0/24,keep_alive:25,route_ip_cidr:10.255.200.0/24,private_key,public_key,preshared_key
