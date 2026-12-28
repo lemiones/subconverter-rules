@@ -48,8 +48,8 @@ dns: #!replace
     - tls://dot.pub
     - tls://dns.quad9.net
   # 对节点域名采用单独的服务器
-  proxy-server-nameserver-policy:
-    '*.shzxvgs.com': https://dns.cmfro.com:8443/dns-query#DIRECT&h3=true
+  # proxy-server-nameserver-policy:
+  #  '*.shzxvgs.com': https://dns.cmfro.com:8443/dns-query#DIRECT&h3=true
   # 对部分域名使用单独的 DNS 服务器  
   nameserver-policy: 
     'geosite:cn': 
