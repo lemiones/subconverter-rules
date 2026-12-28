@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/lemiones/subconverter-rules/main/modules/alway
 profile's existing value; switch `--mode` to `override` in the workflow if
 you want the module to replace it instead.
 
-## wireguard-home-tunnel.sgmodule
+## wireguard-tunnel.sgmodule
 
 Display name in Surge: **WireGuard Home Tunnel**.
 
@@ -81,7 +81,7 @@ Arguments (configured in Surge's module settings):
 Install URL (jsDelivr):
 
 ```text
-https://cdn.jsdelivr.net/gh/lemiones/subconverter-rules@main/modules/wireguard-home-tunnel.sgmodule
+https://cdn.jsdelivr.net/gh/lemiones/subconverter-rules@main/modules/wireguard-tunnel.sgmodule
 ```
 
 Installation:
