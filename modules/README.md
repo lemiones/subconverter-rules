@@ -51,7 +51,7 @@ you want the module to replace it instead.
 
 ## wireguard-tunnel.sgmodule
 
-Display name in Surge: **WireGuard Home Tunnel**.
+Display name in Surge: **WireGuard Tunnel**.
 
 Connects home devices through a WireGuard tunnel. The module defines the
 `[WireGuard wg-laptop]` policy section and adds one `IP-CIDR` rule that
