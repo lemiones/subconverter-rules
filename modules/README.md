@@ -57,12 +57,12 @@ Connects home devices through a WireGuard tunnel. The module defines the
 `[WireGuard wg-laptop]` policy section and adds one `IP-CIDR` rule that
 routes `route_ip_cidr` through the `🌐 [WireGuard] WG-LAPTOP` policy.
 
-The canonical file is `modules/wireguard-home-tunnel.sgmodule`; the old
+The canonical file is `modules/wireguard-tunnel.sgmodule`; the old
 `surge_wireguard_laptop.sgmodule` path is deprecated.
 
 Requirements:
 
-- The main profile must already define the `🌐 [WireGuard] WG-LAPTOP`
+- The main profile must already define the `🌐 [wireguard] wg-tunnel`
   WireGuard proxy. `substore/surge.template.conf` in this repository does.
 - A reachable WireGuard endpoint and matching keys.
 
@@ -87,10 +87,10 @@ https://cdn.jsdelivr.net/gh/lemiones/subconverter-rules@main/modules/wireguard-t
 Installation:
 
 1. In Surge, open Modules → Install New Module and paste the URL.
-2. Enable **WireGuard Home Tunnel**.
+2. Enable **WireGuard Tunnel**.
 3. Fill in the seven module arguments, including the private and public keys.
 4. Reload or apply the profile. The rule sends `route_ip_cidr` to
-   `🌐 [WireGuard] WG-LAPTOP` with `no-resolve`.
+   `🌐 [WireGuard] wg-tunnel` with `no-resolve`.
 
 Notes:
 
