@@ -7,7 +7,7 @@
 ;[Proxy]
 ;🌐 [wireguard] WG-Channel = wireguard, section-name=wg-channel
 
-[WireGuard wg-tunnel]
+[WireGuard wg-channel]
 private-key = {{{private_key}}}
 self-ip = {{{self_ip}}}
 mtu = 1280
